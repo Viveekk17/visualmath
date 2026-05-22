@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+/* ======================================
+   VisualMath — Premium Math-Themed Design
+   Professional palette: warm gold, indigo, muted teal
+   ====================================== */
+
+:root {
+  --background: #080B16;
+  --foreground: #E8E6E3;
+
+  /* Professional Accent Palette */
+  --accent-gold: #D4A574;
+  --accent-indigo: #818CF8;
+  --accent-teal: #5EEAD4;
+  --accent-rose: #E879A0;
+  --accent-amber: #F5A623;
+
+  /* Surface & Card Colors */
+  --surface: #0E1225;
+  --surface-hover: #151A32;
+  --surface-border: #1E2445;
+
+  /* Text hierarchy */
+  --text-primary: #E8E6E3;
+  --text-secondary: #9CA3B4;
+  --text-muted: #5C6478;
+
+  /* Category-specific warm tones */
+  --cat-algebra: #818CF8;
+  --cat-geometry: #D4A574;
+  --cat-trigonometry: #E879A0;
+  --cat-statistics: #5EEAD4;
+  --cat-physics: #F5A623;
+}
+
+/* Tailwind v4 theme tokens */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-border: var(--surface-border);
+
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-indigo: var(--accent-indigo);
+  --color-accent-teal: var(--accent-teal);
+  --color-accent-rose: var(--accent-rose);
+  --color-accent-amber: var(--accent-amber);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-animation: var(--animation-color);
+
+  /* Keep old names for backward compat */
+  --color-neon-cyan: var(--accent-teal);
+  --color-neon-purple: var(--accent-indigo);
+  --color-neon-pink: var(--accent-rose);
+  --color-neon-green: var(--accent-teal);
+  --color-neon-orange: var(--accent-amber);
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-poppins);
+}
+
+/* ======================================
+   Base Styles
+   ====================================== */
+
+:root.light {
+  --background: #FCF9F2; /* Smooth creamy white */
+  --foreground: #0F172A;
+
+  --accent-gold: #B47C43;
+  --accent-indigo: #4F46E5;
+  --accent-teal: #0D9488;
+  --accent-rose: #BE185D;
+  --accent-amber: #D97706;
+
+  --surface: #FFFFFF;
+  --surface-hover: #F8F5EE;
+  --surface-border: rgba(15, 23, 42, 0.08);
+
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+
+  --animation-color: rgba(15, 23, 42, 0.1);
+  --particle-rgb: 15, 23, 42;
+  --geometry-opacity: 0.15;
+}
+
+:root {
+  --background: #080B16;
+  --surface: #101524;
+  --surface-hover: #182036;
+  --surface-border: rgba(255, 255, 255, 0.08);
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #E2E8F0;
+  --text-muted: #94A3B8;
+
+  --accent-gold: #D4A574;
+  --accent-indigo: #818CF8;
+  --accent-teal: #5EEAD4;
+  --accent-rose: #E879A0;
+  --accent-amber: #F5A623;
+
+  --animation-color: rgba(255, 255, 255, 0.06);
+  --particle-rgb: 255, 255, 255;
+  --geometry-opacity: 0.08;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans, "Inter", system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1), color 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Ensure borders, backgrounds smoothly transition globally */
+*, ::before, ::after {
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ======================================
+   Scrollbar
+   ====================================== */
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--background); }
+::-webkit-scrollbar-thumb { background: var(--surface-border); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ======================================
+   Selection
+   ====================================== */
+
+::selection {
+  background-color: rgba(212, 165, 116, 0.25);
+  color: #E8E6E3;
+}
+
+/* ======================================
+   Subtle Glow Utilities (understated)
+   ====================================== */
+
+.glow-gold {
+  box-shadow: 0 0 20px rgba(212, 165, 116, 0.15);
+}
+
+.glow-indigo {
+  box-shadow: 0 0 20px rgba(129, 140, 248, 0.15);
+}
+
+.glow-teal {
+  box-shadow: 0 0 20px rgba(94, 234, 212, 0.12);
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 20px rgba(212, 165, 116, 0.35);
+}
+
+.text-glow-indigo {
+  text-shadow: 0 0 20px rgba(129, 140, 248, 0.35);
+}
+
+/* Keep old glow names working */
+.glow-cyan { box-shadow: 0 0 20px rgba(94, 234, 212, 0.12); }
+.glow-purple { box-shadow: 0 0 20px rgba(129, 140, 248, 0.15); }
+.glow-pink { box-shadow: 0 0 20px rgba(232, 121, 160, 0.15); }
+.text-glow-cyan { text-shadow: 0 0 20px rgba(94, 234, 212, 0.3); }
+.text-glow-purple { text-shadow: 0 0 20px rgba(129, 140, 248, 0.3); }
+.text-glow-pink { text-shadow: 0 0 20px rgba(232, 121, 160, 0.3); }
+
+/* ======================================
+   Math-themed Animations
+   ====================================== */
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-8px) rotate(1deg); }
+  66% { transform: translateY(4px) rotate(-1deg); }
+}
+
+@keyframes sine-drift {
+  0% { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(10px) translateY(-6px); }
+  50% { transform: translateX(20px) translateY(0); }
+  75% { transform: translateX(10px) translateY(6px); }
+  100% { transform: translateX(0) translateY(0); }
+}
+
+@keyframes orbit {
+  0% { transform: rotate(0deg) translateX(40px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(40px) rotate(-360deg); }
+}
+
+@keyframes draw-line {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes fade-float {
+  0%, 100% { opacity: 0.03; transform: translateY(0); }
+  50% { opacity: 0.08; transform: translateY(-20px); }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* ======================================
+   Global Interactive Text Hover Effects
+   "Whenever I hover on any word of the platform"
+   ====================================== */
+
+@media (hover: hover) {
+  /* Target all standard text containers, but ONLY if .magic-text-enabled is present on an ancestor */
+  .magic-text-enabled h1:hover, 
+  .magic-text-enabled h2:hover, 
+  .magic-text-enabled h3:hover, 
+  .magic-text-enabled h4:hover, 
+  .magic-text-enabled h5:hover, 
+  .magic-text-enabled h6:hover, 
+  .magic-text-enabled p:hover, 
+  .magic-text-enabled li:hover, 
+  .magic-text-enabled label:hover,
+  /* Target text-specific spans but exclude icons */
+  .magic-text-enabled span:not([class*="lucide"]):not([class*="math"]):not([class*="badge"]):hover,
+  .magic-text-enabled a:not([class*="button"]):hover {
+    background-image: linear-gradient(
+      90deg, 
+      var(--accent-gold) 0%, 
+      var(--accent-indigo) 25%, 
+      var(--accent-teal) 50%, 
+      var(--accent-rose) 75%,
+      var(--accent-gold) 100%
+    ) !important;
+    background-size: 300% auto !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
+    animation: word-magic-shine 1.5s linear infinite !important;
+    /* Extremely attractive glowing aura */
+    text-shadow: 
+      0 0 10px rgba(129, 140, 248, 0.3),
+      0 0 20px rgba(94, 234, 212, 0.2) !important;
+    cursor: default;
+  }
+
+  /* Specifically for links and buttons to keep pointer */
+  .magic-text-enabled a:hover, 
+  .magic-text-enabled button:hover {
+    cursor: pointer;
+  }
+
+  @keyframes word-magic-shine {
+    0% {
+      background-position: 0% center;
+    }
+    100% {
+      background-position: 300% center;
+    }
+  }
+}
+
+.animate-float-gentle { animation: float-gentle 6s ease-in-out infinite; }
+.animate-sine-drift { animation: sine-drift 8s ease-in-out infinite; }
+.animate-orbit { animation: orbit 20s linear infinite; }
+.animate-fade-float { animation: fade-float 8s ease-in-out infinite; }
+.animate-pulse-subtle { animation: pulse-subtle 3s ease-in-out infinite; }
+
+/* ======================================
+   Glass Card (warmer tone)
+   ====================================== */
+
+.glass-card {
+  background: rgba(14, 18, 37, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
+}
+
+.glass-card:hover {
+  background: rgba(21, 26, 50, 0.8);
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+/* ======================================
+   Math coordinate grid background
+   ====================================== */
+
+.math-grid-bg {
+  background-image:
+    linear-gradient(rgba(129, 140, 248, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(129, 140, 248, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.math-grid-bg-dense {
+  background-image:
+    linear-gradient(rgba(129, 140, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(129, 140, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(129, 140, 248, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(129, 140, 248, 0.02) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+}
+
+/* ======================================
+   Gradient mesh (warm premium)
+   ====================================== */
+
+.gradient-mesh {
+  background:
+    radial-gradient(ellipse at 15% 50%, rgba(129, 140, 248, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 20%, rgba(212, 165, 116, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 85%, rgba(94, 234, 212, 0.03) 0%, transparent 50%);
+}
+
+/* ======================================
+   Slider thumb styling
+   ====================================== */
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-indigo);
+  border: 2px solid var(--background);
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(129, 140, 248, 0.3);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-indigo);
+  border: 2px solid var(--background);
+  cursor: pointer;
+}
